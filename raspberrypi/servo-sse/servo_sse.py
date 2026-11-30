@@ -16,7 +16,7 @@ SERVO1_GPIO = int(os.environ.get("SERVO1_GPIO", "18"))
 SERVO2_GPIO = int(os.environ.get("SERVO2_GPIO", "12"))
 SERVO3_GPIO = int(os.environ.get("SERVO3_GPIO", "13"))
 SERVO4_GPIO = int(os.environ.get("SERVO4_GPIO", "19"))
-REST_POSITION = float(os.environ.get("REST_POSITION", "-1"))
+REST_POSITION = float(os.environ.get("REST_POSITION", "0"))
 ACTIVE_POSITION = float(os.environ.get("ACTIVE_POSITION", "1"))
 RECONNECT_SECONDS = float(os.environ.get("RECONNECT_SECONDS", "5"))
 MOVE_DELAY_SECONDS = float(os.environ.get("MOVE_DELAY_SECONDS", "0.4"))
@@ -93,19 +93,14 @@ def run():
 
                     ip_packed = ipaddress.ip_address(ip).packed
                     hash_int = int.from_bytes(hashlib.sha256(ip_packed).digest(), "big")
-                    trigger_num = int(hash_int%2)
+                    trigger_num = int(hash_int%4)
                     
                     print_event(timestamp, ip, method, path, status, agent, hash_int)
 
-                    servos[0].value = ACTIVE_POSITION
-                    servos[1].value = ACTIVE_POSITION
-                    servos[2].value = ACTIVE_POSITION
-                    servos[3].value = ACTIVE_POSITION
+                    servos[trigger_num].value = ACTIVE_POSITION
                     time.sleep(MOVE_DELAY_SECONDS)
-                    servos[0].value = REST_POSITION
-                    servos[1].value = REST_POSITION
-                    servos[2].value = REST_POSITION
-                    servos[3].value = REST_POSITION
+                    servos[trigger_num].value = REST_POSITION
+
 
 
         except KeyboardInterrupt:
