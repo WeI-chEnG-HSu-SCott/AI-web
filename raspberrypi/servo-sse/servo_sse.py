@@ -14,8 +14,8 @@ from gpiozero import Servo
 SSE_URL = os.environ.get("SSE_URL", "http://127.0.0.1:8790/events")
 SERVO1_GPIO = int(os.environ.get("SERVO1_GPIO", "18"))
 SERVO2_GPIO = int(os.environ.get("SERVO2_GPIO", "12"))
-SERVO3_GPIO = int(os.environ.get("SERVO2_GPIO", "13"))
-SERVO4_GPIO = int(os.environ.get("SERVO2_GPIO", "19"))
+SERVO3_GPIO = int(os.environ.get("SERVO3_GPIO", "13"))
+SERVO4_GPIO = int(os.environ.get("SERVO4_GPIO", "19"))
 REST_POSITION = float(os.environ.get("REST_POSITION", "-1"))
 ACTIVE_POSITION = float(os.environ.get("ACTIVE_POSITION", "1"))
 RECONNECT_SECONDS = float(os.environ.get("RECONNECT_SECONDS", "5"))
@@ -109,8 +109,8 @@ def run():
 
 
         except KeyboardInterrupt:
-            servo1.detach()
-            servo2.detach()
+            for servo in servos:
+                servo.detach()
             raise
         except json.JSONDecodeError as error:
             logger.warning("JSON parse failed: %s", error)
