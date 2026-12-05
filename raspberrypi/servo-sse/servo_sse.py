@@ -19,7 +19,7 @@ SERVO4_GPIO = int(os.environ.get("SERVO4_GPIO", "19"))
 REST_POSITION = float(os.environ.get("REST_POSITION", "-1"))
 ACTIVE_POSITION = float(os.environ.get("ACTIVE_POSITION", "1"))
 RECONNECT_SECONDS = float(os.environ.get("RECONNECT_SECONDS", "5"))
-MOVE_DELAY_SECONDS = float(os.environ.get("MOVE_DELAY_SECONDS", "0.4"))
+MOVE_DELAY_SECONDS = float(os.environ.get("MOVE_DELAY_SECONDS", "0.3"))
 
 logging.basicConfig(
     level=logging.INFO,
@@ -100,6 +100,12 @@ def run():
                     servos[trigger_num].value = ACTIVE_POSITION
                     time.sleep(MOVE_DELAY_SECONDS)
                     servos[trigger_num].value = REST_POSITION
+                    servos[trigger_num+1].value = ACTIVE_POSITION
+                    time.sleep(MOVE_DELAY_SECONDS)
+                    servos[trigger_num+1].value = REST_POSITION
+                    servos[trigger_num+2].value = ACTIVE_POSITION
+                    time.sleep(MOVE_DELAY_SECONDS)
+                    servos[trigger_num+2].value = REST_POSITION
 
 
 

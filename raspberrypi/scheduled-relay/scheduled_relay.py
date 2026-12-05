@@ -9,8 +9,8 @@ from datetime import datetime, time as clock_time
 from gpiozero import OutputDevice
 
 
-RELAY_GPIO = int(os.environ.get("RELAY_GPIO", "23"))
-RELAY_ACTIVE_LOW = os.environ.get("RELAY_ACTIVE_LOW", "1") == "1"
+RELAY_GPIO = int(os.environ.get("RELAY_GPIO", "24"))
+RELAY_ACTIVE_LOW = os.environ.get("RELAY_ACTIVE_LOW", "0") == "1"
 START_TIME = clock_time(8, 0)
 END_TIME = clock_time(17, 0)
 CHECK_SECONDS = float(os.environ.get("CHECK_SECONDS", "1"))
