@@ -100,12 +100,12 @@ def run():
                     servos[trigger_num].value = ACTIVE_POSITION
                     time.sleep(MOVE_DELAY_SECONDS)
                     servos[trigger_num].value = REST_POSITION
-                    servos[trigger_num+1].value = ACTIVE_POSITION
+                    servos[(trigger_num+1)%4].value = ACTIVE_POSITION
                     time.sleep(MOVE_DELAY_SECONDS)
-                    servos[trigger_num+1].value = REST_POSITION
-                    servos[trigger_num+2].value = ACTIVE_POSITION
+                    servos[(trigger_num+1)%4].value = REST_POSITION
+                    servos[(trigger_num+2)%4].value = ACTIVE_POSITION
                     time.sleep(MOVE_DELAY_SECONDS)
-                    servos[trigger_num+2].value = REST_POSITION
+                    servos[(trigger_num+2)%4].value = REST_POSITION
 
 
 
